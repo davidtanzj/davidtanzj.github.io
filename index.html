@@ -1194,17 +1194,37 @@ for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
   const sq = new THREE.Mesh(new THREE.BoxGeometry(S, 0.004, S), (r + c) % 2 ? dark : light);
   sq.position.set((c - 3.5) * S, 0.022, (r - 3.5) * S); sq.receiveShadow = true; chess.add(sq);
 }
-const profile = kind => {
-  const p = [[0, 0], [0.42, 0], [0.42, 0.06], [0.3, 0.12], [0.2, 0.2]];
-  if (kind === 'p') p.push([0.12, 0.45], [0.2, 0.5], [0.12, 0.56], [0.2, 0.64], [0.18, 0.74], [0.08, 0.8], [0, 0.82]);
-  if (kind === 'r') p.push([0.18, 0.7], [0.3, 0.72], [0.3, 0.9], [0, 0.9]);
-  if (kind === 'b') p.push([0.12, 0.62], [0.22, 0.68], [0.22, 0.85], [0.08, 1.02], [0.06, 1.08], [0, 1.1]);
-  if (kind === 'q') p.push([0.14, 0.8], [0.26, 0.86], [0.2, 0.95], [0.3, 1.1], [0.16, 1.16], [0.08, 1.24], [0, 1.26]);
-  if (kind === 'k') p.push([0.14, 0.86], [0.26, 0.92], [0.22, 1.04], [0.26, 1.16], [0.1, 1.2], [0.05, 1.36], [0, 1.36]);
-  return p.map(([x, y]) => new THREE.Vector2(x, y));
+/* Staunton-style pieces. Each piece is turned like a real one (a lathe profile) plus its carved details, merged into one shape so it costs one draw */
+const V2 = (pts) => pts.map(([x, y]) => new THREE.Vector2(x, y));
+const BASE = [[0, 0], [0.42, 0], [0.43, 0.03], [0.42, 0.07], [0.37, 0.09], [0.39, 0.12], [0.36, 0.15], [0.29, 0.18]];
+const arc = (cx, cy, r, a0, a1, n = 10) => Array.from({ length: n + 1 }, (_, i) => { const a = a0 + (a1 - a0) * i / n; return [cx + Math.cos(a) * r, cy + Math.sin(a) * r]; });
+const PROFILES = {
+  p: BASE.concat([[0.2, 0.26], [0.15, 0.42], [0.24, 0.45], [0.25, 0.48], [0.13, 0.5]], arc(0, 0.64, 0.16, -1.2, Math.PI / 2)),
+  r: BASE.concat([[0.27, 0.24], [0.23, 0.6], [0.31, 0.66], [0.33, 0.7], [0.3, 0.72], [0.3, 0.86], [0.21, 0.86], [0.21, 0.8], [0, 0.8]]),
+  b: BASE.concat([[0.2, 0.26], [0.14, 0.62], [0.26, 0.66], [0.27, 0.7], [0.15, 0.73]], arc(0, 0.92, 0.19, -1.1, 1.25, 12), [[0.06, 1.13], [0.03, 1.15]], arc(0, 1.2, 0.055, -1.3, Math.PI / 2, 6)),
+  q: BASE.concat([[0.22, 0.27], [0.13, 0.82], [0.25, 0.86], [0.26, 0.9], [0.15, 0.94], [0.17, 1.0], [0.28, 1.12], [0.26, 1.15], [0.13, 1.17], [0.09, 1.21]], arc(0, 1.28, 0.07, -1.2, Math.PI / 2, 6)),
+  k: BASE.concat([[0.22, 0.27], [0.14, 0.9], [0.26, 0.94], [0.27, 0.98], [0.16, 1.02], [0.18, 1.08], [0.27, 1.2], [0.25, 1.23], [0.12, 1.26], [0.07, 1.3], [0, 1.31]]),
+  n: BASE.concat([[0.28, 0.24], [0.27, 0.27], [0, 0.27]])
 };
+const mergeGeos = parts => {
+  const pos = [], nor = [];
+  parts.forEach(([g, m]) => { let x = g.index ? g.toNonIndexed() : g.clone(); if (m) x.applyMatrix4(m); if (!x.attributes.normal) x.computeVertexNormals();
+    pos.push(...x.attributes.position.array); nor.push(...x.attributes.normal.array); });
+  const out = new THREE.BufferGeometry(); out.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); out.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); return out;
+};
+const M4 = (x, y, z, rx = 0, ry = 0, rz = 0) => new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz)), new THREE.Vector3(1, 1, 1));
+const HORSE = [[-0.26, 0.24], [-0.3, 0.46], [-0.27, 0.66], [-0.19, 0.82], [-0.1, 0.94], [-0.07, 1.08], [-0.01, 0.98], [0.06, 1.06], [0.08, 0.93], [0.2, 0.86], [0.31, 0.74], [0.36, 0.64], [0.33, 0.57], [0.25, 0.56], [0.16, 0.6], [0.08, 0.53], [0.13, 0.42], [0.22, 0.32], [0.24, 0.24]];
 const geoCache = {};
-const pieceGeo = k => geoCache[k] ||= new THREE.LatheGeometry(profile(k === 'n' ? 'b' : k), 24);
+const pieceGeo = k => geoCache[k] || (geoCache[k] = (() => {
+  const parts = [[new THREE.LatheGeometry(V2(PROFILES[k]), 32)]];
+  if (k === 'r') for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; parts.push([new THREE.BoxGeometry(0.1, 0.1, 0.1), M4(Math.cos(a) * 0.255, 0.9, Math.sin(a) * 0.255, 0, -a, 0)]); }   /* battlements */
+  if (k === 'q') for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; parts.push([new THREE.SphereGeometry(0.045, 10, 8), M4(Math.cos(a) * 0.26, 1.15, Math.sin(a) * 0.26)]); }   /* coronet */
+  if (k === 'k') { parts.push([new THREE.BoxGeometry(0.06, 0.24, 0.06), M4(0, 1.41, 0)], [new THREE.BoxGeometry(0.18, 0.06, 0.06), M4(0, 1.43, 0)]); }   /* cross */
+  if (k === 'n') { const sh = new THREE.Shape(HORSE.map(([x, y]) => new THREE.Vector2(x, y)));
+    parts.push([new THREE.ExtrudeGeometry(sh, { depth: 0.16, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.035, bevelSegments: 3, curveSegments: 8 }), M4(0, 0, -0.08)]);
+    parts.push([new THREE.SphereGeometry(0.03, 8, 6), M4(0.17, 0.82, 0.115)], [new THREE.SphereGeometry(0.03, 8, 6), M4(0.17, 0.82, -0.115)]); }   /* eyes */
+  return mergeGeos(parts);
+})());
 /* ✏️ EDIT: CHESS PIECE COLOURS (white set, black set) and size (sc) */
 const whiteM = mat('#f1ece2', { roughness: 0.35 }), blackM = mat('#1f1c24', { roughness: 0.3 });
 const sc = S * 0.62;
@@ -1219,17 +1239,11 @@ const BLACK_NEAR = true;   /* true = the board faces Black, like Marshall's seat
 const sqPos = sqn => { const f = sqn.charCodeAt(0) - 97, rk = +sqn[1] - 1, c = BLACK_NEAR ? 7 - f : f, r = BLACK_NEAR ? 7 - rk : rk; return [(c - 3.5) * S, (3.5 - r) * S]; };
 const hiM = mat('#cbbf55', { roughness: 0.45, emissive: '#3a3410' });
 LAST_MOVE.forEach(q => { const [x, z] = sqPos(q), h = new THREE.Mesh(new THREE.BoxGeometry(S, 0.0042, S), hiM); h.position.set(x, 0.0221, z); h.receiveShadow = true; chess.add(h); });
-const knightHead = (m) => {   /* base like the other pieces, with a horse head leaning forward */
-  const g = new THREE.Group(), base = new THREE.Mesh(new THREE.LatheGeometry(profile('n').slice(0, 5).concat([new THREE.Vector2(0.2, 0.42), new THREE.Vector2(0, 0.42)]), 24), m);
-  const neck = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.55, 0.22), m); neck.position.set(0, 0.62, 0.02); neck.rotation.x = -0.22;
-  const muzzle = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.22, 0.42), m); muzzle.position.set(0, 0.82, 0.2); muzzle.rotation.x = 0.35;
-  const ears = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.16, 4), m); ears.position.set(0, 0.98, -0.04);
-  [base, neck, muzzle, ears].forEach(p => { p.castShadow = true; g.add(p); }); return g;
-};
+
 Object.entries(POSITION).forEach(([q, p]) => {
   const w = p === p.toUpperCase(), k = p.toLowerCase(), mtl = w ? whiteM : blackM, [x, z] = sqPos(q);
-  const m = k === 'n' ? knightHead(mtl) : new THREE.Mesh(pieceGeo(k), mtl);
-  if (k === 'n') m.rotation.y = w === BLACK_NEAR ? Math.PI : 0;   /* knights face the opponent */
+  const m = new THREE.Mesh(pieceGeo(k), mtl);
+  if (k === 'n') m.rotation.y = (w === BLACK_NEAR ? -1 : 1) * Math.PI / 2;   /* knights face the opponent */
   m.scale.setScalar(sc * (k === 'p' ? 0.9 : 1)); m.position.set(x, 0.024, z);
   m.castShadow = true; chess.add(m);
 });
