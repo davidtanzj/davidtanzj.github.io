@@ -202,10 +202,14 @@ canvas{display:block;width:100vw;height:100vh;touch-action:none;outline:none}
 /* ✏️ EDIT: ENTRY TEXT. How every entry is typeset, both in the laptop's folder window (#wmain) and in the
    pop-up cards that open from the desk (#pbody). Both are marked class="entries", so one change here updates both */
 .entries .item{padding:0;border:0;margin:0}
-.entries .dh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:16px;row-gap:6px;margin:0 0 4px}
+/* title on the left, date pinned top-right on the title's first line; long titles wrap in their own column */
+.entries .dh{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;column-gap:20px;margin:0 0 4px}
+/* when the text column is narrow (phones, the slimmer desk cards), the date moves onto its own line above the title instead */
+.entries{container-type:inline-size}
+@container (max-width:520px){.entries .dh{grid-template-columns:minmax(0,1fr)}.entries .doc .when{order:-1;margin:0 0 2px}}
 .entries .doc h3{font-size:21px;font-weight:600;line-height:1.3;letter-spacing:-.01em;margin:0;text-wrap:balance}
-/* dates show as a blue tag on the right of each title */
-.entries .doc .when{font-size:13px;font-weight:600;line-height:1;color:#1d3fb8;background:#e4e9fb;padding:6px 11px;border-radius:999px;margin:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+/* dates: small spaced capitals in the accent blue */
+.entries .doc .when{font-size:12.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:#1d3fb8;margin:0;white-space:nowrap;font-variant-numeric:tabular-nums}
 .entries .doc .sub{font-size:14.5px;font-style:normal;font-weight:500;color:#4a5370;margin:0 0 14px}
 .entries .doc p{font-size:16px;line-height:1.6;color:#22262f;max-width:none;margin:0 0 12px;text-wrap:pretty}
 .entries .doc p:last-of-type{margin-bottom:0}
@@ -219,16 +223,16 @@ canvas{display:block;width:100vw;height:100vh;touch-action:none;outline:none}
 #wmain{--col:640px;padding:32px 40px 56px}
 #wmain>:not(.pdfbar):not(.pdfpages){max-width:var(--col);margin-left:auto;margin-right:auto}
 /* desk cards keep their own looks; these only recolour the shared parts for each one */
-.panel[data-skin=laptop] .entries .doc .when,.panel[data-skin=gallery] .entries .doc .when{background:#1d3270;color:#c9d5ff}
+.panel[data-skin=laptop] .entries .doc .when,.panel[data-skin=gallery] .entries .doc .when{color:#9fb4ff}
 .panel[data-skin=laptop] .entries .doc .sub,.panel[data-skin=gallery] .entries .doc .sub{color:#9aa4c4}
 .panel[data-skin=laptop] .entries hr.sep{background:#2f4690}.panel[data-skin=gallery] .entries hr.sep{background:#3a3d4a}
 .panel[data-skin=chess] .entries hr.sep{background:#d8c8ad}.panel[data-skin=shelf] .entries hr.sep{background:#e3d6b8}
-.panel[data-skin=chess] .entries .doc .when,.panel[data-skin=shelf] .entries .doc .when{background:#efe4cf;color:#5a3f22}
+.panel[data-skin=chess] .entries .doc .when,.panel[data-skin=shelf] .entries .doc .when{color:#8a5a22}
 /* notebook card: everything sits on the ruled lines (--L apart), so spacing comes in whole lines */
 .panel[data-skin=notebook] .entries .item{margin:0}
-.panel[data-skin=notebook] .entries .dh{margin:0;row-gap:0;min-height:var(--L)}
+.panel[data-skin=notebook] .entries .dh{margin:0;align-items:start}
 .panel[data-skin=notebook] .entries .doc :is(h3,.sub,p,figcaption){line-height:var(--L);margin:0}
-.panel[data-skin=notebook] .entries .doc .when{line-height:22px;padding:0 10px;margin:calc((var(--L) - 22px) / 2) 0}
+.panel[data-skin=notebook] .entries .doc .when{line-height:var(--L);margin:0}
 .panel[data-skin=notebook] .entries :is(.pfig,.show,.flinks){margin:0}
 .panel[data-skin=notebook] .entries hr.sep{background:#1d3fb8;opacity:.55;margin:calc(var(--L) - 1px) 0}
 @media(max-width:700px){#wmain{padding:22px 18px 40px}.entries .doc h3{font-size:19px}.entries hr.sep{margin:36px auto}}
