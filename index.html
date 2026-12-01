@@ -1592,11 +1592,13 @@ const loop = () => {
 };
 loop();
 window.roomReady = true;
-/* warm up: decode every photo in the folders during idle time after the room loads */
+/* warm up: once the room has loaded, download every folder photo at once (in parallel), then decode them one by one
+   when the page has a spare moment, so folders open with their photos ready. The timeout stops the 3D scene from starving it */
 { const srcs = []; Object.values(SECTIONS).forEach(sec => sec.items.forEach(it => (it.img || []).forEach(x => srcs.push(typeof x === 'string' ? x : x.src))));
-  const idle = window.requestIdleCallback || (f => setTimeout(f, 200)); const keep = [];
-  const next = () => { const src = srcs.shift(); if (!src) return; const im = new Image(); im.decoding = 'async'; im.src = src; keep.push(im); (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).finally(() => idle(next)); };
-  setTimeout(() => idle(next), 1500); }
+  const idle = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 300 }) : f => setTimeout(f, 50);
+  const keep = [...new Set(srcs)].map(src => { const im = new Image(); im.decoding = 'async'; im.src = src; return im; });
+  const next = () => { const im = keep.shift(); if (!im) return; (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).finally(() => idle(next)); };
+  idle(next); }
 requestAnimationFrame(() => { const l = $('loading'); l.style.opacity = 0; setTimeout(() => l.remove(), 600); });
 </script>
 </body>
