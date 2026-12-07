@@ -339,14 +339,14 @@ const CONTENT = {
     "linkedin": "linkedin.com/in/davidtanzj",
     "github": "github.com/davidtanzj",
     "cv": "",
-    "email": "davidtanzj@u.nus.edu",
+    "email": "davidtanzj@gmail.com",
     "chesscom": "https://www.chess.com/member/davidtzj",
     "lichess": "https://lichess.org/@/dtzj"
   },
   "welcome": {
     "h": "Welcome.txt",
     "p": [
-      "Hi, I’m David. I study Statistics and Computing at the National University of Singapore and cover Eurozone FX and rates as a Global Macro Analyst at NUS Investment Society.",
+      "Hi, I’m David. I study Statistics and Computing at the National University of Singapore and cover Eurozone FX and rates as a Global Macro Student Analyst at NUS Investment Society.",
       "I’m working towards a career in global markets, especially FX and rates sales and trading. Open the folders to see my projects and experience."
     ]
   },
@@ -357,10 +357,11 @@ const CONTENT = {
         {
           "h": "National University of Singapore",
           "p": [
-            "GPA: 4.75/5.00"
+            "GPA: 4.75/5.00",
+            "CFA Institute Research Challenge 2026 – Top 3 of 23 NUS Teams."
           ],
-          "sub": "Bachelor of Science in Statistics, 2nd Major in Computing",
-          "when": "Aug 2026 – Present"
+          "sub": "Bachelor of Science (Honours) in Statistics, 2nd Major in Computing",
+          "when": "Expected 2029"
         },
         {
           "h": "NUS High School of Mathematics and Science",
@@ -369,7 +370,7 @@ const CONTENT = {
             "Watersports Canoe Polo Captain, won bronze at the Institute-Varsity-Polytechnic (IVP) Championships 2022.",
             "Also represented the U21 Canoe Polo National Team for a few years."
           ],
-          "sub": "Physics, Chemistry, Mathematics, Economics",
+          "sub": "Highest Distinction Diploma – AP Statistics, Calculus AB, and Chemistry: 5/5",
           "when": "Jan 2018 – Dec 2023",
           "img": [
             {
@@ -390,11 +391,12 @@ const CONTENT = {
       "title": "Experience",
       "items": [
         {
-          "h": "Global Macro Analyst",
+          "h": "Global Macro Student Analyst",
           "when": "Sep 2026 – Present",
           "p": [
-            "I cover Eurozone for the society’s global macro team, and track G10/Asia rates more broadly.",
-            "Mainly focused on FX and rates."
+            "Authored a 2027 Eurozone outlook linking fiscal divergence and the energy shock to the ECB policy path, EUR, and Bund yields.",
+            "Pitched a Chinese FDR interest rate swap to capture month-end funding premia following the PBoC’s shift to an overnight policy rate.",
+            "Recommended long 1M USD/CNH vol at a 3-year low ahead of the October FOMC; ATM vol subsequently rose 47% within a week."
           ],
           "img": [
             {
@@ -405,17 +407,21 @@ const CONTENT = {
           "sub": "NUS Investment Society"
         },
         {
-          "h": "Coast Guard Operations",
+          "h": "CCTV Developer",
           "when": "Aug 2024 – Feb 2026",
           "p": [
-            "I helped train YOLOv8 detection models for detecting suspicious boats, while actively monitoring the coastal surveillance cameras. Won the Commander's Award in Feb 2026."
+            "Trained YOLOv8 models with a team of selected NSFs to improve AI recognition of suspicious boats across 18 coastal camera feeds.",
+            "Processed 6+ years of footage in varied sea conditions with Python and PyTorch, tracking each model version’s false-negative rate.",
+            "Retrained on missed detections and tuned confidence thresholds, lifting detection accuracy (mAP) by >15% before potential rollout.",
+            "Won the Commander's Award in Feb 2026."
           ],
           "sub": "Singapore Police Coast Guard (National Service)"
         },
         {
           "h": "Research Intern",
           "p": [
-            "Developed low-cost components for thin-film measurement systems."
+            "Redesigned a precision optical measurement setup, reducing component cost by 27% while holding thickness accuracy within 1 nm.",
+            "Cut thin-film measurement error by 13% with Gaussian process regression; the department adopted the setup for 2D materials research."
           ],
           "sub": "NUS Department of Physics",
           "when": "Jul 2022 – Mar 2023"
@@ -426,9 +432,11 @@ const CONTENT = {
       "title": "Projects",
       "items": [
         {
-          "h": "Forecasting 60/40 Rebalancing Flows",
+          "h": "Forecasting 60/40 Rebalancing Flows | Systematic US Equity–Treasury Trading",
           "p": [
-            "Large balanced portfolios drift away from their stock–bond targets as markets move, and rebalancing them creates flows between equities and Treasuries. This project infers that rebalancing pressure from a simulated 60/40 portfolio, then tests forecasting models and systematic trading rules on SPY against IEF across several horizons, with transaction costs included."
+            "Modelled rebalancing pressure from simulated equity-treasury portfolios; extreme quintiles showed an 18 bp next-day return spread.",
+            "Forecasted SPY–IEF returns with linear and tree-based models; only boosted trees beat a naive mean (+2.3% out-of-sample R-squared).",
+            "Back-tested a 0.86 gross Sharpe strategy; no-trade bands reduced turnover by 88% and improved net Sharpe ratio from -0.88 to +0.61."
           ],
           "sub": "R (tidyverse, dplyr, ggplot2, glmnet, xgboost, quantmod, PerformanceAnalytics)",
           "links": [
@@ -456,9 +464,10 @@ const CONTENT = {
           ]
         },
         {
-          "h": "MacroDrive",
+          "h": "MacroDrive | AI-Assisted G10/Asia Macro News Platform",
           "p": [
-            "MacroDrive collects macroeconomic news, upcoming economic events and the day’s market themes in one place, with AI built into how they are organised. I built it as a Flask web app on Python and PostgreSQL and deployed it publicly."
+            "Built a public Flask app with 200+ unique visitors that aggregates and categorises 80+ macro articles from 25+ sources every 3 hours.",
+            "Classified articles by market theme and region using Gemini and weighted keyword scoring, enabling theme- and region-filtered feeds."
           ],
           "sub": "Python, Gemini API, Flask, PostgreSQL, GitHub Actions, Render",
           "links": [
@@ -475,6 +484,15 @@ const CONTENT = {
             "images/macrodrive-1.jpg",
             "images/macrodrive-2.jpg"
           ]
+        },
+        {
+          "h": "Renminbi Band Credibility from FX Options | Onshore vs Offshore Volatility Surfaces",
+          "p": [
+            "Constructed USD/CNY and USD/CNH volatility surfaces from 10+ years of Bloomberg 25D/10D risk reversal and butterfly quotes.",
+            "Calibrated a target-zone model with PBoC realignment jumps to estimate the daily probability of USD/CNY breaching its 2% band.",
+            "Applied Newey–West HAC regressions to assess whether onshore smiles flatten relative to offshore smiles near the trading band edge."
+          ],
+          "sub": "Python (pandas, SciPy, statsmodels), Bloomberg"
         },
         {
           "h": "Low-Cost Precision Ellipsometry",
@@ -534,7 +552,7 @@ const CONTENT = {
       "items": [
         {
           "h": "CFA Institute Research Challenge – Top 3 of 23 NUS Teams",
-          "when": "Aug 2026 – Present",
+          "when": "2026",
           "p": [
             "Equity research on AEM Holdings, presented as a team of 5 at NUS Finals."
           ],
@@ -566,7 +584,7 @@ const CONTENT = {
           "h": "AP Scholar",
           "p": [
             "AP Statistics – 5/5",
-            "AP Calculus BC – 5/5",
+            "AP Calculus AB – 5/5",
             "AP Chemistry – 5/5"
           ],
           "sub": "CollegeBoard",
@@ -601,9 +619,9 @@ const CONTENT = {
       "title": "Volunteering",
       "items": [
         {
-          "h": "Co-Lead & Main Liaison – Big Summer Trip",
+          "h": "Director – Big Summer Trip",
           "p": [
-            "Revived the Big Summer Trip collaboration initiative post-COVID with my classmate, directing recruitment and liaising with the Ho Chi Minh orphanages to deliver STEM education."
+            "Planned each trip and designed its STEM programmes, leading a team of 80+ volunteers to teach 300+ children across 6 orphanages."
           ],
           "sub": "Singapore–Vietnam Volunteer Organisation",
           "when": "Jan 2023 – Present",
@@ -621,7 +639,7 @@ const CONTENT = {
         {
           "h": "Chess Coach",
           "p": [
-            "Volunteered to coach U14–U16 players for my school’s chess club, helping them prepare for the National School Individual Championships (NSI)."
+            "Coached 50+ U14–U16 players at my school’s chess club, preparing several of them to compete at the National School Individuals."
           ],
           "sub": "NUS High Chess Club",
           "when": "Nov 2022 – Jul 2026"
@@ -638,7 +656,7 @@ const CONTENT = {
             "Favourite openings: Orthoschnapp Gambit, Van Popiel Gambit, Scotch Gambit, Blackmar Diemer Gambit, Grand Prix, Caro–Kann etc.",
             "(bonus points if you know what game is on the chessboard)"
           ],
-          "sub": "chess.com 2200 Elo, lichess.org 2300 Elo (99.8th percentile)",
+          "sub": "chess.com 2100 Elo, lichess.org 2300 Elo (99.8th percentile)",
           "img": [
             {
               "src": "images/chess-1.jpg",
@@ -1345,7 +1363,7 @@ const notebook = new THREE.Group(); notebook.position.set(-0.68, 0.775, -0.78); 
 add(box(0.3, 0.018, 0.22, mat('#1d3fb8', { roughness: 0.7 })), 0, 0.009, 0, notebook);
 /* ✏️ EDIT: NOTEBOOK PAGE: the handwritten notes. Change the fillText lines to write something else */
 const pageTex = canvasTex(512, 380, (g, w, h) => { g.fillStyle = '#f4f1e8'; g.fillRect(0, 0, w, h); g.strokeStyle = '#b9c2d6'; g.lineWidth = 2; for (let y = 50; y < h; y += 34) { g.beginPath(); g.moveTo(24, y); g.lineTo(w - 24, y); g.stroke(); }
-  g.strokeStyle = '#1d3fb8'; g.lineWidth = 3; g.font = '28px "Inter Tight", sans-serif'; g.fillStyle = '#1d3fb8'; g.fillText('Global Macro Analyst', 40, 78);g.fillText('Coast Guard Operations', 40, 146); g.fillText('Research Intern', 40, 214) });
+  g.strokeStyle = '#1d3fb8'; g.lineWidth = 3; g.font = '28px "Inter Tight", sans-serif'; g.fillStyle = '#1d3fb8'; g.fillText('Global Macro Student Analyst', 40, 78);g.fillText('CCTV Developer', 40, 146); g.fillText('Research Intern', 40, 214) });
 add(new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.004, 0.2), [mat('#f4f1e8'), mat('#f4f1e8'), mat('#ffffff', { map: pageTex, roughness: 0.9 }), mat('#f4f1e8'), mat('#f4f1e8'), mat('#f4f1e8')]), 0, 0.02, 0, notebook);
 const pen = add(new THREE.Mesh(new THREE.CylinderGeometry(0.005, 0.005, 0.16, 10), mat('#111318', { metalness: 0.4, roughness: 0.3 })), 0.17, 0.03, 0.02, notebook); pen.rotation.set(Math.PI / 2, 0, 0.5);
 tag(notebook, 'experience', 'Notebook · ' + SECTIONS[folderOf('experience')].title.toLowerCase());
