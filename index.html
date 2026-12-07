@@ -415,8 +415,8 @@ const CONTENT = {
         {
           "h": "Precision Optics Research Intern",
           "p": [
-            "I tested how the spring length of a modulator affects its vibration frequency, and found it scaled at −1.05 against a theoretical −1.5. I then built a Gaussian process model to predict that frequency, which raised its R-squared from 0.83 to 0.89.",
-            "By simulating how tuned modulator settings reduce ellipsometer measurement error, I cut thin-film thickness error by 13%."
+            "I researched precision ellipsometry systems, a form of thin-film measurement, with the aim of reducing thickness measurement error.",
+            "Along the way, I studied how a modulator’s design changes its vibration frequency and trained a machine-learning model to predict it."
           ],
           "sub": "NUS Department of Physics",
           "when": "Jul 2022 – Mar 2023"
@@ -427,9 +427,9 @@ const CONTENT = {
       "title": "Projects",
       "items": [
         {
-          "h": "Forecasting 60/40 Rebalancing Flows | Systematic US Equity–Treasury Trading",
+          "h": "Forecasting 60/40 Rebalancing Flows",
           "p": [
-            "Large balanced portfolios drift away from their stock–bond targets as markets move, and rebalancing them creates flows between equities and Treasuries. This project infers that rebalancing pressure from a simulated 60/40 portfolio, then tests forecasting models and systematic trading rules on SPY against IEF across several horizons, with transaction costs included. Extreme quintiles of rebalancing pressure showed an 18 bp next-day return spread, and only boosted trees beat a naive mean forecast (+2.3% out-of-sample R-squared). A back-tested strategy with a 0.86 gross Sharpe ratio improved its net Sharpe from -0.88 to +0.61 once no-trade bands cut turnover by 88%."
+            "Large balanced portfolios drift away from their stock–bond targets as markets move, and rebalancing them creates flows between equities and Treasuries. This project infers that rebalancing pressure from a simulated 60/40 portfolio, then tests forecasting models and systematic trading rules on SPY against IEF across several horizons, with transaction costs included."
           ],
           "sub": "R (tidyverse, dplyr, ggplot2, glmnet, xgboost, quantmod, PerformanceAnalytics)",
           "links": [
@@ -459,8 +459,9 @@ const CONTENT = {
         {
           "h": "MacroDrive | AI-Assisted G10/Asia Macro News Platform",
           "p": [
-            "I built MacroDrive as a public Flask app with 200+ unique visitors. It categorises 80+ macro articles from 25+ sources every 3 hours, using Gemini and weighted keyword scoring to classify them by theme and region so readers can filter by either.",
-            "I also added Asian news sources and Asian central banks to the economic calendar, extending coverage beyond G10 markets."
+            "MacroDrive is a public Flask app with 200+ unique visitors that gathers 80+ macro articles from 25+ sources every 3 hours.",
+            "Gemini and weighted keyword scoring then sort each article by theme and region, which lets readers filter the feed either way.",
+            "I later added Asian news sources and central banks to the economic calendar, so coverage reaches past G10 markets."
           ],
           "sub": "Python, Gemini API, Flask, PostgreSQL, GitHub Actions, Render",
           "links": [
@@ -479,9 +480,11 @@ const CONTENT = {
           ]
         },
         {
-          "h": "Low-Cost Precision Ellipsometry",
+          "h": "Precision Ellipsometry Research Project",
           "p": [
-            "Developed low-cost modulator components for precision ellipsometry, a method of measuring thin-film substances. Used Gaussian process regression to finalise the setup that was subsequently used by NUS Physics for advanced 2D material research."
+            "Ellipsometry measures how light changes when it reflects off a thin film, and this project looked at the modulator an ellipsometer relies on.",
+            "I started by testing how the modulator’s spring length affects its vibration frequency, then trained a Gaussian process model to predict that frequency.",
+            "Finally, I simulated tuned modulator settings to see how much they shrank the measurement error, and NUS Physics went on to use the setup for advanced 2D material research."
           ],
           "sub": "NUS Physics",
           "img": [
