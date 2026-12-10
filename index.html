@@ -410,12 +410,12 @@ const CONTENT = {
           "sub": "Singapore Police Coast Guard (National Service)"
         },
         {
-          "h": "Precision Optics Research Intern",
+          "h": "Research Intern",
           "p": [
             "I researched precision ellipsometry systems, a form of thin-film measurement, with the aim of reducing thickness measurement error.",
             "Along the way, I studied how a modulator’s design changes its vibration frequency and trained a machine-learning model to predict it."
           ],
-          "sub": "NUS Department of Physics",
+          "sub": "NUS Physics – Precision Ellipsometry (Optics)",
           "when": "Jul 2022 – Mar 2023"
         }
       ]
@@ -1415,7 +1415,7 @@ const notebook = new THREE.Group(); notebook.position.set(-0.68, 0.775, -0.78); 
 add(box(0.3, 0.018, 0.22, mat('#1d3fb8', { roughness: 0.7 })), 0, 0.009, 0, notebook);
 /* ✏️ EDIT: NOTEBOOK PAGE: the handwritten notes. Change the fillText lines to write something else */
 const pageTex = canvasTex(512, 380, (g, w, h) => { g.fillStyle = '#f4f1e8'; g.fillRect(0, 0, w, h); g.strokeStyle = '#b9c2d6'; g.lineWidth = 2; for (let y = 50; y < h; y += 34) { g.beginPath(); g.moveTo(24, y); g.lineTo(w - 24, y); g.stroke(); }
-  g.strokeStyle = '#1d3fb8'; g.lineWidth = 3; g.font = '28px "Inter Tight", sans-serif'; g.fillStyle = '#1d3fb8'; g.fillText('Global Macro Student Analyst', 40, 78);g.fillText('Coast Guard Operations', 40, 146); g.fillText('Precision Optics Research Intern', 40, 214) });
+  g.strokeStyle = '#1d3fb8'; g.lineWidth = 3; g.font = '28px "Inter Tight", sans-serif'; g.fillStyle = '#1d3fb8'; g.fillText('Global Macro Student Analyst', 40, 78);g.fillText('Coast Guard Operations', 40, 146); g.fillText('Research Intern', 40, 214) });
 add(new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.004, 0.2), [mat('#f4f1e8'), mat('#f4f1e8'), mat('#ffffff', { map: pageTex, roughness: 0.9 }), mat('#f4f1e8'), mat('#f4f1e8'), mat('#f4f1e8')]), 0, 0.02, 0, notebook);
 const pen = add(new THREE.Mesh(new THREE.CylinderGeometry(0.005, 0.005, 0.16, 10), mat('#111318', { metalness: 0.4, roughness: 0.3 })), 0.17, 0.03, 0.02, notebook); pen.rotation.set(Math.PI / 2, 0, 0.5);
 tag(notebook, 'experience', 'Notebook · ' + SECTIONS[folderOf('experience')].title.toLowerCase());
