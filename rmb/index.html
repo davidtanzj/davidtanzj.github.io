@@ -1,27 +1,34 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Renminbi Band Credibility · David Tan</title>
+<title>Renminbi Band Credibility from FX Options:Onshore vs Offshore Volatility Surfaces · David Tan</title>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&display=swap" rel="stylesheet">
-<style>body{margin:0;background:#f7f8fb;color:#111318;font:17px/1.6 'Inter Tight',system-ui,sans-serif}
-main{max-width:720px;margin:0 auto;padding:40px 22px 60px}
-.back{font-size:14px;color:#5b6170;text-decoration:none}.back:hover{color:#1d3fb8}
-h1{font-size:30px;line-height:1.2;margin:18px 0 6px;letter-spacing:-.01em}
-.sub{color:#5b6170;margin:0 0 24px}
-.q{font-size:19px;margin:0 0 22px}
-h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:#1d3fb8;margin:32px 0 10px}
-ol{padding-left:22px}li{margin:0 0 12px}
-figure{margin:24px 0;background:#fff;border:1px solid #e3e5ea;border-radius:10px;padding:12px}
-figure img{width:100%;height:auto;display:block}figcaption{font-size:14px;color:#5b6170;margin-top:8px}
-.note{background:#eef1fb;border-left:4px solid #1d3fb8;padding:12px 16px;border-radius:6px}
-pre{background:#111318;color:#eef0f6;padding:14px;border-radius:8px;overflow-x:auto;font-size:14px}
-code{font-size:.92em}a{color:#1d3fb8}
-.links{margin-top:32px;padding-top:18px;border-top:1px solid #e3e5ea;font-size:15px}</style></head><body><main>
+<style>@font-face{font-family:'LMRoman';src:url('../fonts/lmroman10-regular.otf') format('opentype');font-weight:400;font-style:normal}
+@font-face{font-family:'LMRoman';src:url('../fonts/lmroman10-bold.otf') format('opentype');font-weight:700;font-style:normal}
+@font-face{font-family:'LMRoman';src:url('../fonts/lmroman10-italic.otf') format('opentype');font-weight:400;font-style:italic}
+@font-face{font-family:'LMMono';src:url('../fonts/lmmono10-regular.otf') format('opentype')}
+body{margin:0;background:#fff;color:#000;font:18px/1.5 'LMRoman',Georgia,serif;font-variant-numeric:lining-nums}
+main{max-width:680px;margin:0 auto;padding:36px 24px 72px;text-align:justify;hyphens:auto}
+.back{font-size:15px;color:#444;text-decoration:none}.back:hover{text-decoration:underline}
+header{text-align:center;margin:28px 0 30px}
+h1{font-size:28px;font-weight:normal;line-height:1.3;margin:0 0 18px}
+.au{font-size:20px;margin:0}.aff,.dt{margin:4px 0 0}.dt{margin-top:14px}
+.abs{margin:0 34px 28px;font-size:16.5px}.abs h2{text-align:center;font-size:17px;margin:0 0 6px}
+h2{font-size:21px;margin:30px 0 10px}h2 span{display:inline-block;width:34px}
+p{margin:0 0 12px}ol{padding-left:24px;margin:0 0 12px}li{margin:0 0 10px}
+figure{margin:24px 0}figure img{width:100%;height:auto;display:block}
+figcaption{font-size:16px;margin-top:8px}
+pre{font:15px/1.45 'LMMono',monospace;background:#f6f6f6;padding:12px 14px;overflow-x:auto;text-align:left}
+code{font-family:'LMMono',monospace;font-size:.95em}
+a{color:#00008b}</style></head><body><main>
 <a class="back" href="../">&larr; David Tan</a>
-<h1>Renminbi Band Credibility</h1><p class="sub">Independent research · FX options · Python</p>
-<p class="q"><strong>Do traders believe China's limit on how far the yuan can move?</strong> Each morning the People's Bank of China sets a reference rate for the yuan, and onshore trading can't move more than 2% away from it. I used FX option prices to measure how likely traders think it is that the yuan breaks past that limit, and compared the onshore market, where the limit applies, with the offshore market in Hong Kong, where it doesn't.</p>
-<figure><img src="../images/rmb-break-probability.png" alt="Options&#x27; implied chance of the yuan ending past the limit within a month, by how close it already is. Red is onshore, blue is offshore. Left: the limit stays where it is today. Right: the limit moves with the reference rate."><figcaption>Options' implied chance of the yuan ending past the limit within a month, by how close it already is. Red is onshore, blue is offshore. Left: the limit stays where it is today. Right: the limit moves with the reference rate.</figcaption></figure>
-<h2>Three findings</h2><ol><li><strong>The limit almost never matters.</strong> The reference rate moves with the market, so the limit moves away as the yuan approaches it. Options only price a real chance of a break when the yuan is within about 1% of the limit.</li><li><strong>Near the limit, the offshore market looks more worried, but mostly because it already trades weaker.</strong> Within 0.25% of the limit, options imply about a 30% chance of a break onshore and 47% offshore. Once you account for the offshore yuan's weaker starting point, the gap almost disappears (0.4 percentage points).</li><li><strong>The limit does leave two fingerprints.</strong> Onshore option prices near the limit look like the market expects a ceiling, with a small chance of a sudden jump through it, and the offshore yuan drifts weaker than the onshore yuan as the limit gets close. Both held in 8 of 9 robustness checks.</li></ol>
-<p class="note"><strong>A check on the method:</strong> on the Hong Kong dollar peg, which has held since 1983, the same approach gives an 8–10% chance of a break, against about 3% in a published model. So the yuan figures are best read as upper bounds. They are the market's prices, not forecasts.</p>
-<p class="links"><a href="../docs/RMB_Band_Credibility_Report.pdf">Full report (PDF)</a> · <a href="https://github.com/davidtanzj/rmb-band-credibility">Code on GitHub</a> · <a href="../fxsmile/">The fxsmile toolkit</a></p>
+<header><h1>Renminbi Band Credibility from FX Options:<br>Onshore vs Offshore Volatility Surfaces</h1><p class="au">David Tan Zhi Jian</p><p class="aff">Independent research project</p><p class="dt">December 2026</p></header>
+<div class="abs"><h2>Summary</h2><p>The People's Bank of China sets a USD/CNY reference rate (the fix) each morning, and onshore spot may trade at most 2% either side of it. This project uses FX option prices to estimate the probability that the yuan ends beyond the weak edge of that band, and asks whether the onshore market, which the band binds, prices the edge differently from the offshore market in Hong Kong, which it does not. The band matters on few days, because the fix follows spot. Near the edge, two effects specific to the band survive robustness checks.</p></div>
+<h2><span>1</span>Question and approach</h2>
+<p>The offshore yuan (CNH) is the same currency as the onshore yuan (CNY) but trades without the band, so it serves as a control: once its weaker level is accounted for, any remaining difference between the two markets near the edge can be attributed to the band.</p><p>Daily Bloomberg option quotes for both markets, from August 2015 to November 2026, are converted into about 33,000 arbitrage-free volatility smiles. Each smile implies a probability distribution for the exchange rate one month ahead, from which the probability of ending beyond the edge is read. All probabilities are risk-neutral, meaning they are implied by option prices rather than forecasts.</p>
+<h2><span>2</span>Findings</h2>
+<figure><img src="../images/rmb-break-probability.png" alt=""><figcaption><strong>Figure 1:</strong> Median one-month probability that USD/CNY (onshore, red) or USD/CNH (offshore, blue) ends beyond the weak band edge, by the distance from spot to the edge. Left: the edge held at today's level. Right: the edge moving with the fix.</figcaption></figure><ol><li><strong>The band rarely binds.</strong> The fix follows spot, so the edge moves away as spot approaches it. Option prices put meaningful probability beyond the edge only within about 100 basis points (1%) of it.</li><li><strong>The offshore premium near the edge reflects level, not belief.</strong> Within 25 basis points of the edge, the one-month break probability is about 30% onshore and 47% offshore. The gap falls to 0.4 percentage points once the offshore distribution is moved onto the onshore forward, so it comes almost entirely from CNH trading weaker.</li><li><strong>Two effects are specific to the band.</strong> Near the edge, the onshore smile is better described by a distribution capped at the edge with a small jump beyond it, consistent with a credible ceiling. CNH also trades weaker relative to CNY as spot approaches the edge, by about 6.5 basis points per 1% closer. Both results hold in 8 of 9 robustness checks.</li></ol>
+<h2><span>3</span>Validation and limitations</h2>
+<p>Applied to the Hong Kong dollar peg, which has held since 1983, the same method implies a break probability of 8–10%, against about 3% in a published structural model. The yuan figures near the edge should therefore be read as upper bounds. About 140 of the roughly 180 days near the edge fall in 2023–24, so those results describe that period.</p>
+<h2><span>4</span>Further material</h2>
+<ul><li><a href="../docs/RMB_Band_Credibility_Report.pdf">Full report</a> (25 pages, PDF)</li><li><a href="https://github.com/davidtanzj/rmb-band-credibility">Code</a> (GitHub)</li><li><a href="../fxsmile/">fxsmile</a>, the toolkit built from this project</li></ul>
 </main></body></html>
