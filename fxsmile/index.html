@@ -1,28 +1,35 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>fxsmile · David Tan</title>
+<title>fxsmile: FX Smiles, Densities, andBreak Probabilities in Python · David Tan</title>
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&display=swap" rel="stylesheet">
-<style>body{margin:0;background:#f7f8fb;color:#111318;font:17px/1.6 'Inter Tight',system-ui,sans-serif}
-main{max-width:720px;margin:0 auto;padding:40px 22px 60px}
-.back{font-size:14px;color:#5b6170;text-decoration:none}.back:hover{color:#1d3fb8}
-h1{font-size:30px;line-height:1.2;margin:18px 0 6px;letter-spacing:-.01em}
-.sub{color:#5b6170;margin:0 0 24px}
-.q{font-size:19px;margin:0 0 22px}
-h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:#1d3fb8;margin:32px 0 10px}
-ol{padding-left:22px}li{margin:0 0 12px}
-figure{margin:24px 0;background:#fff;border:1px solid #e3e5ea;border-radius:10px;padding:12px}
-figure img{width:100%;height:auto;display:block}figcaption{font-size:14px;color:#5b6170;margin-top:8px}
-.note{background:#eef1fb;border-left:4px solid #1d3fb8;padding:12px 16px;border-radius:6px}
-pre{background:#111318;color:#eef0f6;padding:14px;border-radius:8px;overflow-x:auto;font-size:14px}
-code{font-size:.92em}a{color:#1d3fb8}
-.links{margin-top:32px;padding-top:18px;border-top:1px solid #e3e5ea;font-size:15px}</style></head><body><main>
+<style>@font-face{font-family:'LMRoman';src:url('../fonts/lmroman10-regular.otf') format('opentype');font-weight:400;font-style:normal}
+@font-face{font-family:'LMRoman';src:url('../fonts/lmroman10-bold.otf') format('opentype');font-weight:700;font-style:normal}
+@font-face{font-family:'LMRoman';src:url('../fonts/lmroman10-italic.otf') format('opentype');font-weight:400;font-style:italic}
+@font-face{font-family:'LMMono';src:url('../fonts/lmmono10-regular.otf') format('opentype')}
+body{margin:0;background:#fff;color:#000;font:18px/1.5 'LMRoman',Georgia,serif;font-variant-numeric:lining-nums}
+main{max-width:680px;margin:0 auto;padding:36px 24px 72px;text-align:justify;hyphens:auto}
+.back{font-size:15px;color:#444;text-decoration:none}.back:hover{text-decoration:underline}
+header{text-align:center;margin:28px 0 30px}
+h1{font-size:28px;font-weight:normal;line-height:1.3;margin:0 0 18px}
+.au{font-size:20px;margin:0}.aff,.dt{margin:4px 0 0}.dt{margin-top:14px}
+.abs{margin:0 34px 28px;font-size:16.5px}.abs h2{text-align:center;font-size:17px;margin:0 0 6px}
+h2{font-size:21px;margin:30px 0 10px}h2 span{display:inline-block;width:34px}
+p{margin:0 0 12px}ol{padding-left:24px;margin:0 0 12px}li{margin:0 0 10px}
+figure{margin:24px 0}figure img{width:100%;height:auto;display:block}
+figcaption{font-size:16px;margin-top:8px}
+pre{font:15px/1.45 'LMMono',monospace;background:#f6f6f6;padding:12px 14px;overflow-x:auto;text-align:left}
+code{font-family:'LMMono',monospace;font-size:.95em}
+a{color:#00008b}</style></head><body><main>
 <a class="back" href="../">&larr; David Tan</a>
-<h1>fxsmile</h1><p class="sub">Open-source Python toolkit · MIT licence</p>
-<p class="q"><strong>A Python toolkit that reads FX option prices and tells you how likely the market thinks it is that a currency breaks past a level,</strong> such as a peg, a trading band, or a level a central bank defends. I built it from my yuan research so the same method works on any managed currency.</p>
-
-<h2>What it does</h2><ol><li><strong>Cleans up option quotes.</strong> FX options are quoted in market shorthand, with conventions that differ by market. fxsmile turns the quotes into actual option prices and fits a smooth, internally consistent curve through them.</li><li><strong>Turns prices into probabilities.</strong> From that curve it works out the market's implied chance of the currency ending past any level, with the level fixed or moving, as China's reference rate does.</li><li><strong>Compares two markets for one currency,</strong> such as onshore and offshore yuan, with presets for both.</li></ol>
-<p class="note">It has 51 tests and reproduces the results of my <a href="../rmb/">yuan study</a> almost exactly. No market data is included, because real FX option data is licensed.</p><h2>Try it</h2><pre>pip install git+https://github.com/davidtanzj/fxsmile
-python examples/run_pipeline.py   # runs everything on made-up data</pre>
-<p class="links"><a href="https://github.com/davidtanzj/fxsmile">Code on GitHub</a> · <a href="../rmb/">The yuan study it came from</a></p>
+<header><h1>fxsmile: FX Smiles, Densities, and<br>Break Probabilities in Python</h1><p class="au">David Tan Zhi Jian</p><p class="aff">Open-source software, MIT licence</p></header>
+<div class="abs"><h2>Summary</h2><p>fxsmile is a Python package that converts daily FX option quotes into arbitrage-free volatility smiles, implied probability distributions, and the probability that a currency ends beyond a given level, such as a peg, a trading band, or an intervention level. It generalises the pipeline from the renminbi band study so that the same method applies to any managed currency and any pair of markets for one currency.</p></div>
+<h2><span>1</span>What the package does</h2>
+<ol><li><strong>Converts quotes into prices.</strong> FX options are quoted as at-the-money volatility, risk reversals, and butterflies under conventions that differ by market. The package converts these quotes into strikes and fits a smooth smile that is free of arbitrage.</li><li><strong>Converts prices into probabilities.</strong> From each smile it derives the implied distribution of the exchange rate and the probability of ending beyond any level, with the level held fixed or moving with spot.</li><li><strong>Compares two markets for one currency,</strong> such as onshore and offshore yuan, with presets for both and regression tools for the comparison.</li></ol>
+<h2><span>2</span>Validation</h2>
+<p>The package has 51 tests, all run on simulated data. On a sample of 895 smiles it reproduces the fitted smiles of the <a href="../rmb/">renminbi study</a> to within 0.0001 volatility points. No market data is distributed with it, because FX option data is licensed.</p>
+<h2><span>3</span>Installation</h2>
+<pre>pip install git+https://github.com/davidtanzj/fxsmile
+python examples/run_pipeline.py   # full pipeline on simulated data</pre>
+<h2><span>4</span>Further material</h2>
+<ul><li><a href="https://github.com/davidtanzj/fxsmile">Code and documentation</a> (GitHub)</li><li><a href="../rmb/">Renminbi band credibility</a>, the study it was built from</li></ul>
 </main></body></html>
