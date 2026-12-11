@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forecasting 60/40 Rebalancing Flows · David Tan</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&display=swap" rel="stylesheet">
+<style>body{margin:0;background:#f7f8fb;color:#111318;font:17px/1.6 'Inter Tight',system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 22px 60px}
+.back{font-size:14px;color:#5b6170;text-decoration:none}.back:hover{color:#1d3fb8}
+h1{font-size:30px;line-height:1.2;margin:18px 0 6px;letter-spacing:-.01em}
+.sub{color:#5b6170;margin:0 0 24px}
+.q{font-size:19px;margin:0 0 22px}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:#1d3fb8;margin:32px 0 10px}
+ol{padding-left:22px}li{margin:0 0 12px}
+figure{margin:24px 0;background:#fff;border:1px solid #e3e5ea;border-radius:10px;padding:12px}
+figure img{width:100%;height:auto;display:block}figcaption{font-size:14px;color:#5b6170;margin-top:8px}
+.note{background:#eef1fb;border-left:4px solid #1d3fb8;padding:12px 16px;border-radius:6px}
+pre{background:#111318;color:#eef0f6;padding:14px;border-radius:8px;overflow-x:auto;font-size:14px}
+code{font-size:.92em}a{color:#1d3fb8}
+.links{margin-top:32px;padding-top:18px;border-top:1px solid #e3e5ea;font-size:15px}</style></head><body><main>
+<a class="back" href="../">&larr; David Tan</a>
+<h1>Forecasting 60/40 Rebalancing Flows</h1><p class="sub">Systematic trading · R</p>
+<p class="q"><strong>When stocks rally, funds that hold 60% stocks and 40% bonds have to sell stocks and buy bonds to get back to their mix. Can you trade ahead of that?</strong> I simulated these funds to estimate how much rebalancing they need each day, then tested a strategy that trades US stocks (SPY) against US Treasuries (IEF) on that signal.</p>
+<figure><img src="../images/forecasting-60-40-rebalancing-flows-12.jpg" alt="Cumulative returns of the strategy against a simple reversal benchmark, before trading costs."><figcaption>Cumulative returns of the strategy against a simple reversal benchmark, before trading costs.</figcaption></figure>
+<h2>Three findings</h2><ol><li><strong>The effect is real but small.</strong> On days with the most rebalancing pressure, stocks and bonds moved apart the next day by 0.18% more than on the quietest days.</li><li><strong>Only one forecasting model helped.</strong> Tested on data it hadn't seen, only gradient-boosted trees beat simply predicting the average. The simpler linear models did worse.</li><li><strong>Trading costs decide whether it works.</strong> Before costs the strategy did well (Sharpe ratio 0.86, against 0.40 for a simple benchmark). Trading so often made it lose money after costs (Sharpe −0.88). A rule to trade only on strong signals cut trading by 88% and made it profitable (Sharpe +0.61).</li></ol>
+<p class="note"><strong>Limits:</strong> the test assumes trades fill at the day's open and close prices, and it doesn't model the cost of trading large sizes.</p>
+<p class="links"><a href="https://github.com/davidtanzj/60-40">Code on GitHub</a></p>
+</main></body></html>
