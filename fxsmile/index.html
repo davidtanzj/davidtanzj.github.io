@@ -23,6 +23,7 @@ code{font-family:'LMMono',monospace;font-size:.95em}
 a{color:#00008b}</style></head><body><main>
 <a class="back" href="../">&larr;&nbsp; Check out the rest of my portfolio</a>
 <header><h1>fxsmile: FX Smiles, Densities, and<br>Break Probabilities in Python</h1><p class="au">David Tan Zhi Jian</p><p class="aff">Open-source software, MIT licence</p></header>
+<h2 style="text-align:center;margin:0 0 6px">Further material</h2><ul><li><a href="https://github.com/davidtanzj/fxsmile">Code and documentation</a> (GitHub)</li><li><a href="../rmb/">Renminbi band credibility</a>, the study it was built from</li></ul>
 <div class="abs"><h2>Summary</h2><p>fxsmile is a Python package that converts daily FX option quotes into arbitrage-free volatility smiles, implied probability distributions, and the probability that a currency ends beyond a given level, such as a peg, a trading band, or an intervention level. It generalises the pipeline from the renminbi band study so that the same method applies to any managed currency and any pair of markets for one currency.</p></div>
 <h2><span>1</span>What the package does</h2>
 <ol><li><strong>Converts quotes into prices.</strong> FX options are quoted as at-the-money volatility, risk reversals, and butterflies under conventions that differ by market. The package converts these quotes into strikes and fits a smooth smile that is free of arbitrage.</li><li><strong>Converts prices into probabilities.</strong> From each smile it derives the implied distribution of the exchange rate and the probability of ending beyond any level, with the level held fixed or moving with spot.</li><li><strong>Compares two markets for one currency,</strong> such as onshore and offshore yuan, with presets for both and regression tools for the comparison.</li></ol>
@@ -31,6 +32,4 @@ a{color:#00008b}</style></head><body><main>
 <h2><span>3</span>Installation</h2>
 <pre>pip install git+https://github.com/davidtanzj/fxsmile
 python examples/run_pipeline.py   # full pipeline on simulated data</pre>
-<h2><span>4</span>Further material</h2>
-<ul><li><a href="https://github.com/davidtanzj/fxsmile">Code and documentation</a> (GitHub)</li><li><a href="../rmb/">Renminbi band credibility</a>, the study it was built from</li></ul>
 </main></body></html>

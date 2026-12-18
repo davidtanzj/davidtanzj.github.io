@@ -23,6 +23,7 @@ code{font-family:'LMMono',monospace;font-size:.95em}
 a{color:#00008b}</style></head><body><main>
 <a class="back" href="../">&larr;&nbsp; Check out the rest of my portfolio</a>
 <header><h1>Forecasting 60/40 Rebalancing Flows:<br>Systematic US Equity–Treasury Trading</h1><p class="au">David Tan Zhi Jian</p><p class="aff">Research project</p></header>
+<h2 style="text-align:center;margin:0 0 6px">Further material</h2><ul><li><a href="https://github.com/davidtanzj/60-40">Code</a> (GitHub)</li></ul>
 <div class="abs"><h2>Summary</h2><p>Portfolios that hold 60% equities and 40% Treasuries must sell equities and buy bonds after equities outperform, in order to return to their target weights. This project estimates that rebalancing pressure from simulated portfolios, tests whether it predicts next-day returns of US equities (SPY) against US Treasuries (IEF), and evaluates a trading strategy built on the signal. The signal is statistically visible, but the strategy is viable only after turnover is controlled.</p></div>
 <h2><span>1</span>Approach</h2>
 <p>Daily rebalancing pressure is estimated as the gap between the target equity weight of 60% and the weight a simulated portfolio would hold before rebalancing, under calendar and threshold rules, using SPY, IEF, and VIX data from 2002. The pressure is inferred, not observed. Forecasting models are evaluated on data they have not seen, with the training window expanding through time.</p>
@@ -30,6 +31,4 @@ a{color:#00008b}</style></head><body><main>
 <figure><img src="../images/forecasting-60-40-rebalancing-flows-12.jpg" alt=""><figcaption><strong>Figure 1:</strong> Cumulative performance of the strategy against a reversal benchmark, before transaction costs.</figcaption></figure><ol><li><strong>The effect is small but present.</strong> On days of most extreme rebalancing pressure, the next-day return spread between SPY and IEF differs by 18 basis points from the opposite extreme. This is an association, not proof of cause.</li><li><strong>Only a nonlinear model adds forecasting value.</strong> Gradient-boosted trees beat a forecast of the historical mean, with an out-of-sample R-squared of +2.3%. Linear models, including regularised ones, performed worse than the mean.</li><li><strong>Transaction costs determine viability.</strong> The strategy earns a gross Sharpe ratio of 0.86, against 0.40 for a reversal benchmark, but frequent trading reduces it to −0.88 after costs of 5 basis points per leg. A no-trade band that trades only on strong signals cuts turnover by 88% and raises the net Sharpe ratio to +0.61.</li></ol>
 <h2><span>3</span>Limitations</h2>
 <p>The backtest assumes fills at the open and close prices and does not model market impact or capacity.</p>
-<h2><span>4</span>Further material</h2>
-<ul><li><a href="https://github.com/davidtanzj/60-40">Code</a> (GitHub)</li></ul>
 </main></body></html>
