@@ -238,7 +238,7 @@ canvas{display:block;width:100vw;height:100vh;touch-action:none;outline:none}
 .entries .pfig,.entries .show{margin:18px 0 0}
 .entries .pimg{max-width:100%;max-height:440px}
 .entries figcaption{font-size:12.5px;line-height:1.5;color:#6b7180;margin-top:6px}
-.entries .flinks{margin:16px 0 0}
+.entries .flinks{margin:12px 0 14px}
 /* line between entries */
 .entries hr.sep{border:0;height:2px;background:#cdd3de;margin:48px auto}
 /* laptop folder window: --col is the width of the reading column */
@@ -858,7 +858,7 @@ const imgs = it => {
 const linksOf = it => (it.links || []).filter(l => l && l.u).length ? `<div class="flinks">${it.links.filter(l => l && l.u).map(l => `<a href="${esc(href(l.u))}" target="_blank" rel="noopener">${esc(l.t || l.u)} ↗</a>`).join('')}</div>` : '';
 const subOf = it => it.sub ? `<div class="sub">${esc(it.sub)}</div>` : '';
 /* one entry (title + date tag, subtitle, paragraphs, photos, links). The desk pop-up cards and the laptop folders both use this, so they always match */
-const entryHtml = it => `<div class="item doc"><div class="dh"><h3>${esc(it.h)}</h3>${it.when ? `<div class="when">${esc(it.when)}</div>` : ''}</div>${subOf(it)}${(it.p || []).map(t => `<p>${esc(t)}</p>`).join('')}${imgs(it)}${linksOf(it)}${it.tags ? `<div class="tags">${it.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}</div>`;
+const entryHtml = it => `<div class="item doc"><div class="dh"><h3>${esc(it.h)}</h3>${it.when ? `<div class="when">${esc(it.when)}</div>` : ''}</div>${subOf(it)}${linksOf(it)}${(it.p || []).map(t => `<p>${esc(t)}</p>`).join('')}${imgs(it)}${it.tags ? `<div class="tags">${it.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}</div>`;
 const href = u => /^[a-z]+:/i.test(u) || /^[./#]/.test(u) || !/^[\w-]+(\.[\w-]+)+\//.test(u) ? u : 'https://' + u;
 const renderCache = {};
 const render = key => renderCache[key] || (renderCache[key] = renderRaw(key));
