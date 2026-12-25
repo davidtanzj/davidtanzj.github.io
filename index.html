@@ -14,7 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: quiet, late-night study desk; calm rather than flashy
-   IDEA: sitting at David's desk at night: laptop with a rates chart, a chess game in progress, notebook, mug
+   IDEA: sitting at David's desk at night: laptop, a chess game in progress, notebook, mug
    PICTURE: a 3D desk scene in Three.js; drag to look, click objects to open sections
    COLOUR and TYPE: night navy room, warm lamp, one euro-blue accent on panels; Inter Tight throughout
    LAYOUT: full-screen scene, small name tag top left, hint bottom, sections open as a side panel */
@@ -346,8 +346,8 @@ const CONTENT = {
   "welcome": {
     "h": "Welcome.txt",
     "p": [
-      "Hi, I’m David. I study Statistics and Computing at the National University of Singapore and cover Eurozone FX and rates as a Global Macro Student Analyst at NUS Investment Society.",
-      "I’m working towards a career in global markets, especially FX and rates sales and trading. Open the folders to see my projects and experience."
+      "Hi, I’m David. I study Statistics and Computing at the National University of Singapore and cover Eurozone gas and energy as a Global Macro Student Analyst at NUS Investment Society.",
+      "I’m working towards a career in commodities, especially physical arbitrage and trading. Open the folders to see my projects and experience."
     ]
   },
   "sections": {
@@ -392,8 +392,8 @@ const CONTENT = {
           "h": "Global Macro Student Analyst",
           "when": "Sep 2026 – Present",
           "p": [
-            "I cover Eurozone for the society’s global macro team, and track G10/Asia rates more broadly.",
-            "Mainly focused on FX and rates.",
+            "I cover the Eurozone for the society’s global macro team, with a focus on gas and energy.",
+            "I forecast Europe’s 2027 gas balance from storage, LNG imports, and demand, and it came out about 14 bcm short of storage targets. I also pitched long summer 2027 TTF gas, on the view that storage refilling was underpriced.",
             "I co-authored a Eurozone 2027 outlook, take a look below."
           ],
           "links": [
@@ -433,6 +433,40 @@ const CONTENT = {
     "projects": {
       "title": "Projects",
       "items": [
+        {
+          "h": "Hedging a Cargo That Hasn’t Picked a Continent\u00a0| The Europe–Asia Real Option in US LNG",
+          "p": [
+            "A US LNG cargo can go to Europe or Asia, and its owner can decide late. This independent research backtests what that choice earned on 94 cargoes, each hedged weekly with JKM and TTF futures.",
+            "Waiting gained $1.02 per MMBtu during the gas crisis, nearly all of it from futures, but only $0.06 outside it. On 44 cargoes sold at the LNG price, hedging with European LNG futures instead of TTF cut a full hedge’s downside by 63%."
+          ],
+          "sub": "Real options, JKM and TTF futures",
+          "links": [
+            {
+              "t": "Read the report (PDF)",
+              "u": "reports/lng.pdf"
+            }
+          ],
+          "img": [
+            "images/hedging-a-cargo-that-hasnt-picked-a-continent-1.jpg"
+          ]
+        },
+        {
+          "h": "Inside Iraq’s $35 Crude Discount\u00a0| How Much Could a Trader Actually Keep?",
+          "p": [
+            "In late September 2026, Iraq offered October crude at $34.50 a barrel below its benchmark to buyers willing to load inside the Strait of Hormuz. I worked out how much of that a trader could keep after freight and war-risk insurance.",
+            "At published rates about $15.50 was left, but across 11 sets of terms, adding cargo cover, a second war premium, or a month’s pricing gap cut the margin by over a third. Iraqi and Qatari crude priced on both sides of the strait differed by only $18 to $22, well below the headline discount."
+          ],
+          "sub": "Freight, war-risk insurance, Basrah Medium",
+          "links": [
+            {
+              "t": "Read the report (PDF)",
+              "u": "reports/iraq.pdf"
+            }
+          ],
+          "img": [
+            "images/inside-iraqs-35-crude-discount-1.jpg"
+          ]
+        },
         {
           "h": "Renminbi Band Credibility from FX Options\u00a0| Onshore vs Offshore Volatility Surfaces",
           "p": [
@@ -505,6 +539,12 @@ const CONTENT = {
     "new-folder-2": {
       "title": "Skills",
       "items": [
+        {
+          "h": "Commodities",
+          "p": [
+            "Brent, Dubai, Worldscale, term structure, backwardation, basis risk, physical arbitrage"
+          ]
+        },
         {
           "h": "Programming",
           "p": [
@@ -1183,7 +1223,7 @@ const stepGlow = () => {
 };
 tag(poster, 'music', 'Poster · ' + SECTIONS[folderOf('music')].title.toLowerCase()); tag(trophies, 'awards', 'Trophies · ' + SECTIONS[folderOf('awards')].title.toLowerCase()); tag(belt, 'lifting', 'Lifting belt · ' + SECTIONS[folderOf('lifting')].title.toLowerCase());
 
-/* laptop with a yield-curve screen */
+/* laptop with a wallpaper screen */
 /* ✏️ EDIT: LAPTOP POSITION. The desk surface is at height 0.775. LAPTOP_SIZE scales the whole laptop (1 = original) */
 const LAPTOP_SIZE = 1.28;
 const laptop = new THREE.Group(); laptop.position.set(0, 0.775, -0.95); laptop.scale.setScalar(LAPTOP_SIZE); scene.add(laptop);
