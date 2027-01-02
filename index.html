@@ -146,7 +146,7 @@ canvas{display:block;width:100vw;height:100vh;touch-action:none;outline:none}
 .pfig figcaption{font-size:13px;color:var(--pmute);margin-top:4px}
 .sub{font-style:italic;color:var(--pmute);margin:0 0 6px}
 .panel[data-skin=laptop] .sub,.panel[data-skin=gallery] .sub,.panel[data-skin=laptop] figcaption,.panel[data-skin=gallery] figcaption{color:#9aa4c4}
-.doc .sub{font-size:17px;margin:-2px 0 12px}
+.doc .st{font-size:17px;color:#4a5370;margin:0 0 10px}.doc .sub{font-size:17px;margin:-2px 0 12px}
 .tags span{font-size:13px;padding:2px 9px;border-radius:999px;background:#eef2ff;color:var(--blue)}
 .nav{position:fixed;left:max(20px,3vw);bottom:70px;display:none;flex-direction:column;gap:8px}
 .navbtn{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:rgba(11,15,28,.7);color:var(--ink);font:500 14px 'Inter Tight',sans-serif;text-align:left;cursor:pointer}
@@ -232,7 +232,7 @@ canvas{display:block;width:100vw;height:100vh;touch-action:none;outline:none}
 .entries .doc h3{font-size:21px;font-weight:600;line-height:1.3;letter-spacing:-.01em;margin:0;text-wrap:balance}
 /* dates: small spaced capitals in the accent blue */
 .entries .doc .when{font-size:12.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:#1d3fb8;margin:0;white-space:nowrap;font-variant-numeric:tabular-nums}
-.entries .doc .sub{font-size:14.5px;font-style:normal;font-weight:500;color:#4a5370;margin:0 0 14px}
+.entries .doc .st{font-size:17px;font-weight:500;line-height:1.35;color:#1b2033;margin:2px 0 6px}.panel[data-skin=laptop] .entries .doc .st,.panel[data-skin=gallery] .entries .doc .st{color:#e6ebff}.entries .doc .sub{font-size:14.5px;font-style:normal;font-weight:500;color:#4a5370;margin:0 0 14px}.entries .doc .st+.sub{font-size:13px;font-style:italic;font-weight:400;color:#7a8196}
 .entries .doc p{font-size:16px;line-height:1.6;color:#22262f;max-width:none;margin:0 0 12px;text-wrap:pretty}
 .entries .doc p:last-of-type{margin-bottom:0}
 .entries .pfig,.entries .show{margin:18px 0 0}
@@ -257,7 +257,7 @@ canvas{display:block;width:100vw;height:100vh;touch-action:none;outline:none}
 #wmain>:not(.pdfbar):not(.pdfpages){max-width:var(--col);margin-left:auto;margin-right:auto}
 /* desk cards keep their own looks; these only recolour the shared parts for each one */
 .panel[data-skin=laptop] .entries .doc .when,.panel[data-skin=gallery] .entries .doc .when{color:#9fb4ff}
-.panel[data-skin=laptop] .entries .doc .sub,.panel[data-skin=gallery] .entries .doc .sub{color:#9aa4c4}
+.panel[data-skin=laptop] .entries .doc .sub,.panel[data-skin=gallery] .entries .doc .sub,.panel[data-skin=laptop] .entries .doc .st+.sub,.panel[data-skin=gallery] .entries .doc .st+.sub{color:#9aa4c4}
 .panel[data-skin=laptop] .entries hr.sep{background:#2f4690}.panel[data-skin=gallery] .entries hr.sep{background:#3a3d4a}
 .panel[data-skin=chess] .entries hr.sep{background:#d8c8ad}.panel[data-skin=shelf] .entries hr.sep{background:#e3d6b8}
 .panel[data-skin=chess] .entries .doc .when,.panel[data-skin=shelf] .entries .doc .when{color:#8a5a22}
@@ -348,7 +348,7 @@ import * as THREE from 'three';
 const CONTENT = {
   "links": {
     "linkedin": "linkedin.com/in/davidtanzj",
-    "github": "github.com/davidtanzj",
+    "github": "",
     "cv": "",
     "email": "davidtanzj@gmail.com",
     "chesscom": "https://www.chess.com/member/davidtzj",
@@ -444,20 +444,17 @@ const CONTENT = {
       "title": "Projects",
       "items": [
         {
-          "h": "Hedging an Undecided LNG Cargo\u00a0| Simple vs Smart on the Europe–Asia Real Option",
+          "h": "Hedging an Undecided LNG Cargo",
+          "st": "Simple vs Smart on the Europe–Asia Real Option",
           "p": [
             "A US LNG cargo that can still go to Europe or Asia is harder to hedge, because the trader doesn’t know which price it will earn. This independent research tests a common rule, which hedges Asia only once it pays enough to switch, against two option formulas that hedge part of the cargo earlier, on 94 cargoes.",
             "In the 2021–23 gas crisis, the Kirk hedge made about $3.5 million a cargo more than the simple rule, though with more downside. In the other months it cost about $0.13 million a cargo, so on average profit it breaks even if about one cargo in 28 meets a crisis like that. That rests on a single crisis, and the lead shrinks at delivered LNG prices."
           ],
-          "sub": "Real options, rolling intrinsic, Bachelier and Kirk hedges",
+          "sub": "Python (numpy, pandas, scipy, matplotlib), R",
           "links": [
             {
               "t": "Read the report (PDF)",
               "u": "reports/lng.pdf?v=6"
-            },
-            {
-              "t": "Code on GitHub",
-              "u": "https://github.com/davidtanzj/lng-cargo-hedging"
             }
           ],
           "img": [
@@ -465,20 +462,17 @@ const CONTENT = {
           ]
         },
         {
-          "h": "Inside Iraq’s $35 Crude Discount\u00a0| Was the Money in the Oil or the Ship?",
+          "h": "Inside Iraq’s $35 Crude Discount",
+          "st": "Was the Money in the Oil or the Ship?",
           "p": [
             "In late September 2026, Iraq offered October crude at $34.50 a barrel below its benchmark to buyers willing to load inside the Strait of Hormuz. I worked out how much of that sat in the oil and how much in the ship that carried it.",
             "At published freight rates, a trader who already had a supertanker could have kept an estimated $26 a barrel on average from July to January, of which $23 came from the ship and $3 from the oil. The ship stays ahead unless ships earned less than about 45% of the published rate, and in December and January the oil alone lost money."
           ],
-          "sub": "Freight, war-risk insurance, Basrah Medium",
+          "sub": "Python (numpy, pandas, matplotlib)",
           "links": [
             {
               "t": "Read the report (PDF)",
               "u": "reports/iraq.pdf?v=4"
-            },
-            {
-              "t": "Code on GitHub",
-              "u": "https://github.com/davidtanzj/iraq-crude-discount"
             }
           ],
           "img": [
@@ -486,7 +480,8 @@ const CONTENT = {
           ]
         },
         {
-          "h": "Renminbi Band Credibility from FX Options\u00a0| Onshore vs Offshore Volatility Surfaces",
+          "h": "Renminbi Band Credibility from FX Options",
+          "st": "Onshore vs Offshore Volatility Surfaces",
           "p": [
             "The PBoC lets onshore CNY trade within 2% of its daily fix. This independent research uses FX option prices to measure how much risk-neutral probability sits beyond the weak edge, and whether onshore CNY and offshore CNH price it differently.",
             "I designed a 12-step pipeline from Bloomberg vol surfaces to about 33,000 arbitrage-free SVI smiles and band-break probabilities. Near the edge, the onshore smile fits a wall-plus-jump shape better than offshore, and CNH trades weaker than CNY as spot approaches. Both held in 8 of 9 robustness variants, and a Hong Kong dollar check shows the near-edge figures are upper bounds.",
@@ -497,35 +492,10 @@ const CONTENT = {
             {
               "t": "Read the report (PDF)",
               "u": "reports/rmb.pdf?v=3"
-            },
-            {
-              "t": "Code on GitHub",
-              "u": "https://github.com/davidtanzj/rmb-band-credibility"
-            },
-            {
-              "t": "fxsmile toolkit",
-              "u": "https://github.com/davidtanzj/fxsmile"
             }
           ],
           "img": [
             "images/rmb-band-credibility-1.jpg"
-          ]
-        },
-        {
-          "h": "fxsmile | Open-Source FX Smile and Break-Probability Toolkit",
-          "p": [
-            "A Python package that turns daily FX vol-surface quotes into arbitrage-free smiles, risk-neutral densities, and break probabilities past any level, for pegs, bands, or two-market comparisons. It has 10 modules and 51 tests on simulated data, and it reproduces my research pipeline on 895 smiles to within 0.0001 vol."
-          ],
-          "sub": "Python (numpy, scipy, pandas), MIT licence",
-          "links": [
-            {
-              "t": "Check it out on GitHub",
-              "u": "https://github.com/davidtanzj/fxsmile"
-            },
-            {
-              "t": "Companion research",
-              "u": "https://github.com/davidtanzj/rmb-band-credibility"
-            }
           ]
         },
         {
@@ -539,10 +509,6 @@ const CONTENT = {
             {
               "t": "Read the deck (PDF)",
               "u": "reports/60-40.pdf"
-            },
-            {
-              "t": "Check it out on GitHub",
-              "u": "https://github.com/davidtanzj/60-40"
             }
           ],
           "img": [
@@ -896,7 +862,8 @@ const imgs = it => {
     <div class="sbar"><span class="scap">${esc(list[0].cap)}</span>${n <= SHOW_DOTS_MAX ? `<span class="sdots">${list.map((_, i) => `<button class="sdot${i ? '' : ' on'}" data-go="${i}" aria-label="Go to slide ${i + 1}"></button>`).join('')}</span>` : `<span class="sprog" style="--i:1"></span>`}</div></div>`;
 };
 const linksOf = it => (it.links || []).filter(l => l && l.u).length ? `<div class="flinks">${it.links.filter(l => l && l.u).map(l => `<a href="${esc(href(l.u))}" target="_blank" rel="noopener">${esc(l.t || l.u)} ↗</a>`).join('')}</div>` : '';
-const subOf = it => it.sub ? `<div class="sub">${esc(it.sub)}</div>` : '';
+const stOf = it => it.st ? `<div class="st">${esc(it.st)}</div>` : '';
+const subOf = it => stOf(it) + (it.sub ? `<div class="sub">${esc(it.sub)}</div>` : '');
 /* one entry (title + date tag, subtitle, paragraphs, photos, links). The desk pop-up cards and the laptop folders both use this, so they always match */
 const entryHtml = it => `<div class="item doc"><div class="dh"><h3>${esc(it.h)}</h3>${it.when ? `<div class="when">${esc(it.when)}</div>` : ''}</div>${subOf(it)}${(it.p || []).map(t => `<p>${esc(t)}</p>`).join('')}${it.fig || ''}${imgs(it)}${linksOf(it)}${it.tags ? `<div class="tags">${it.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>` : ''}</div>`;
 const href = u => /^[a-z]+:/i.test(u) || /^[./#]/.test(u) || !/^[\w-]+(\.[\w-]+)+\//.test(u) ? u : 'https://' + u;
